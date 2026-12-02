@@ -1,0 +1,307 @@
+:root {
+  --bg-dark: #0b0e13;
+  --card-bg: rgba(15, 20, 28, 0.86);
+  --radiant-main: #4ade80;
+  --radiant-glow: rgba(74, 222, 128, 0.45);
+  --dire-main: #f87171;
+  --dire-glow: rgba(248, 113, 113, 0.45);
+  --gold: #facc15;
+  --text-light: #f1f5f9;
+  --text-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--text-light);
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(34, 197, 94, 0.18), transparent 45%),
+    radial-gradient(circle at 80% 50%, rgba(239, 68, 68, 0.18), transparent 45%),
+    url('bg.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 10, 15, 0.62);
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1060px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, var(--radiant-main), var(--gold), var(--dire-main));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+.subtitle {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+/* Основна сітка арени (відповідає макету з рис. 1) */
+.arena {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.fighter-card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 26px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  backdrop-filter: blur(8px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.fighter-card.radiant {
+  border: 2px solid rgba(74, 222, 128, 0.35);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 25px rgba(74, 222, 128, 0.08);
+}
+
+.fighter-card.dire {
+  border: 2px solid rgba(248, 113, 113, 0.35);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 25px rgba(248, 113, 113, 0.08);
+}
+
+.fighter-card.round-win {
+  transform: translateY(-4px);
+}
+
+.fighter-card.radiant.round-win {
+  border-color: var(--radiant-main);
+  box-shadow: 0 0 32px var(--radiant-glow);
+}
+
+.fighter-card.dire.round-win {
+  border-color: var(--dire-main);
+  box-shadow: 0 0 32px var(--dire-glow);
+}
+
+.emblem-wrap {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  background: #111827;
+}
+
+.emblem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.faction-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.radiant .faction-tag {
+  color: var(--radiant-main);
+}
+
+.dire .faction-tag {
+  color: var(--dire-main);
+}
+
+.player-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  text-align: center;
+  word-break: break-word;
+}
+
+/* Плашка рахунку (аналог синього прямокутника з рис. 1) */
+.score-box {
+  width: 180px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.radiant .score-box {
+  background: linear-gradient(135deg, rgba(22, 101, 52, 0.85), rgba(21, 128, 61, 0.75));
+  border: 1px solid var(--radiant-main);
+}
+
+.dire .score-box {
+  background: linear-gradient(135deg, rgba(153, 27, 27, 0.85), rgba(185, 28, 28, 0.75));
+  border: 1px solid var(--dire-main);
+}
+
+/* Кругла руна з числом (аналог жовтого кола з рис. 1) */
+.orb {
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: #111827;
+  background: radial-gradient(circle at 35% 30%, #fef08a, #eab308 70%, #a16207);
+  border: 4px solid #fef9c3;
+  box-shadow: 0 0 24px rgba(250, 204, 21, 0.45);
+  transition: transform 0.2s ease;
+}
+
+.orb.pop {
+  transform: scale(1.08);
+}
+
+/* Центральна колонка з кнопкою Generate */
+.center-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 260px;
+}
+
+.status-banner {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  border-radius: 12px;
+  padding: 12px 16px;
+  text-align: center;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-generate {
+  min-width: 200px;
+  padding: 16px 32px;
+  font-family: 'Cinzel', serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #052e16;
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+  border: 2px solid #bbf7d0;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(34, 197, 94, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-generate:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(74, 222, 128, 0.65);
+  filter: brightness(1.05);
+}
+
+.btn-generate:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-generate:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-reset {
+  padding: 11px 22px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-light);
+  background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+  border: 1px solid var(--dire-main);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.btn-reset:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.hidden {
+  display: none;
+}
+
+/* Адаптивність для планшетів і смартфонів */
+@media (max-width: 820px) {
+  .arena {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .center-controls {
+    max-width: 100%;
+    order: 2;
+  }
+
+  .fighter-card.radiant {
+    order: 1;
+  }
+
+  .fighter-card.dire {
+    order: 3;
+  }
+
+  .orb {
+    width: 104px;
+    height: 104px;
+    font-size: 2.3rem;
+  }
+}

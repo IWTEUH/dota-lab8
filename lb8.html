@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dota 2: Radiant vs Dire — Більше число</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="lb8.css" />
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <main class="container">
+    <header class="header">
+      <h1 class="title">DEFENSE OF THE ANCIENTS</h1>
+      <p class="subtitle">Битва за Стародавніх · Гра до 3 перемог</p>
+    </header>
+
+    <section class="arena" aria-label="Ігрова арена">
+      <!-- Сторона Radiant (Користувач) -->
+      <article class="fighter-card radiant" id="radiantCard">
+        <div class="emblem-wrap">
+          <img src="radiant.jpeg" alt="Емблема Radiant" class="emblem" />
+        </div>
+        <span class="faction-tag">RADIANT</span>
+        <h2 class="player-name" id="userName">Hero</h2>
+
+        <div class="score-box" aria-label="Рахунок гравця">
+          <span class="score-label">Перемоги:</span>
+          <span class="score-value" id="userScore">0</span>
+        </div>
+
+        <div class="orb" id="userOrb" aria-label="Число гравця">?</div>
+      </article>
+
+      <!-- Центральна панель керування -->
+      <div class="center-controls">
+        <div class="status-banner" id="roundStatus" role="status" aria-live="polite">
+  <span>Натисніть <strong>Generate</strong></span>
+</div>
+
+        <button type="button" class="btn-generate" id="generateBtn">
+          Generate
+        </button>
+
+        <button type="button" class="btn-reset hidden" id="resetBtn">
+          Реванш (Нова гра)
+        </button>
+      </div>
+
+      <!-- Сторона Dire (Комп'ютер) -->
+      <article class="fighter-card dire" id="direCard">
+        <div class="emblem-wrap">
+          <img src="dire.png" alt="Емблема Dire" class="emblem" />
+        </div>
+        <span class="faction-tag">DIRE</span>
+        <h2 class="player-name">Computer</h2>
+
+        <div class="score-box" aria-label="Рахунок комп'ютера">
+          <span class="score-label">Перемоги:</span>
+          <span class="score-value" id="compScore">0</span>
+        </div>
+
+        <div class="orb" id="compOrb" aria-label="Число комп'ютера">?</div>
+      </article>
+    </section>
+  </main>
+
+  <script src="lb8.js"></script>
+</body>
+</html>
